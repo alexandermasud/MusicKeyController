@@ -1,6 +1,16 @@
-# MusicKeyController
+<p align="center">
+  <img src="assets/icon.png" width="128" height="128" alt="MusicKeyController icon" />
+</p>
 
-A lightweight macOS menu bar app that globally captures your hardware media keys (`F7`, `F8`, `F9`) and routes them exclusively to **Apple Music** (`Music.app`) — even when a web browser or another media-enabled app is in focus — with fast, audible rewind and fast-forward scrubbing.
+<h1 align="center">MusicKeyController</h1>
+
+<p align="center">
+  A lightweight macOS menu bar app that routes your media keys (<code>F7</code>, <code>F8</code>, <code>F9</code>) exclusively to <strong>Apple Music</strong> — with fast, audible rewind and fast-forward scrubbing.
+</p>
+
+<p align="center">
+  <img src="assets/screenshot.jpg" width="640" alt="MusicKeyController menu bar dropdown" />
+</p>
 
 ## Features
 
