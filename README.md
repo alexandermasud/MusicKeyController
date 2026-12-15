@@ -1,0 +1,54 @@
+# MusicKeyController
+
+A lightweight macOS menu bar app that globally captures your hardware media keys (`F7`, `F8`, `F9`) and routes them exclusively to **Apple Music** (`Music.app`) — even when a web browser or another media-enabled app is in focus — with fast, audible rewind and fast-forward scrubbing.
+
+## Features
+
+- **Exclusive Apple Music control:** Intercepts `F7`, `F8`, and `F9` at the system level so browsers never steal your media keys.
+- **Tap vs. Hold scrubbing:**
+  - **F8:** Play / Pause (optionally launches Music if closed).
+  - **F7 / F9 (tap):** Previous / Next track.
+  - **F7 / F9 (hold):** Fast, audible rewind / fast-forward with configurable speeds (`5`, `10`, `15`, `20`, or `30 sec/sec`) and optional acceleration on long holds.
+- **Dedicated background event tap:** Runs on its own background thread and timer queue so keys continue working even while menus are open, and automatically re-enables after sleep/wake.
+- **Universal Binary:** Native support for both **Apple Silicon** (`arm64`) and **Intel** (`x86_64`) Macs running macOS 14 or later.
+- **Built-in update checker:** Checks GitHub Releases once a day or on demand via **Check for Updates...** in the menu.
+- **Localized in 16 languages:** Automatically matches your macOS language (with English fallback).
+
+## Installation (from GitHub Releases)
+
+1. Download the latest `MusicKeyController-v*-macOS-universal.zip` from the [Releases](https://github.com/alexandermasud/MusicKeyController/releases) page and unzip it.
+2. Move `MusicKeyController.app` into your `/Applications` folder.
+3. **First launch (Gatekeeper notice):** Because this open-source build is not notarized with a paid Apple Developer account, macOS may show a warning the first time you open it:
+   - Try opening `MusicKeyController.app`, then go to **System Settings → Privacy & Security** and click **Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/MusicKeyController.app` in Terminal).
+4. **Grant permissions (one-time):**
+   - **Accessibility:** Enable `MusicKeyController` under **System Settings → Privacy & Security → Accessibility** so it can intercept media keys before other apps.
+   - **Automation:** Allow `MusicKeyController` to control **Music** when prompted on your first key press.
+
+## Building from Source
+
+Requires only Apple's Xcode Command Line Tools (`xcode-select --install`) — full Xcode is not needed.
+
+```bash
+# Optional one-time setup: creates a local code-signing certificate in your Keychain
+# so macOS preserves your Accessibility permission across future local rebuilds
+./setup-signing.sh
+
+# Build Universal Binary, cleanly install to /Applications, and launch
+./install.sh
+```
+
+To build a release zip for distribution:
+
+```bash
+./build.sh --release
+```
+
+## Supported Languages
+
+Automatically uses your macOS system language (falling back to English):
+
+English (`en`), Swedish (`sv`), Norwegian Bokmål (`nb`), Danish (`da`), Finnish (`fi`), German (`de`), French (`fr`), Spanish (`es`), Italian (`it`), Portuguese (`pt`), Dutch (`nl`), Polish (`pl`), Japanese (`ja`), Korean (`ko`), Simplified Chinese (`zh-Hans`), and Traditional Chinese (`zh-Hant`).
+
+## License
+
+MIT License — see [LICENSE](LICENSE).
