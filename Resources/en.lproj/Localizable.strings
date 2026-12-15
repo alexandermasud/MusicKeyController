@@ -28,3 +28,5 @@
 "alert.update.error.title" = "Update Check Failed";
 "alert.update.error.body" = "Could not check GitHub for updates.\n\nDetails: %@";
 "alert.ok" = "OK";
+"menu.automation_missing" = "Automation Permission Missing – Open Automation...";
+"tooltip.automation_missing" = "MusicKeyController: Automation permission missing";

@@ -2,13 +2,15 @@ import Cocoa
 import ServiceManagement
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var statusItem: NSStatusItem!
     private var permissionPollTimer: Timer?
     private var workspaceObservers: [NSObjectProtocol] = []
+    private var defaultCenterObservers: [NSObjectProtocol] = []
 
     private var enabledMenuItem: NSMenuItem!
     private var permissionMenuItem: NSMenuItem!
+    private var automationPermissionMenuItem: NSMenuItem!
     private var speedMenuItems: [Double: NSMenuItem] = [:]
     private var accelerateMenuItem: NSMenuItem!
     private var launchMusicMenuItem: NSMenuItem!
@@ -17,6 +19,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     func applicationDidFinishLaunching(_ notification: Notification) {
         setupStatusItem()
         setupWorkspaceObservers()
+        setupAutomationObserver()
         startTapOrPromptForPermission()
         UpdateChecker.shared.startPeriodicChecks()
         updateUIState()
@@ -29,6 +32,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSWorkspace.shared.notificationCenter.removeObserver(observer)
         }
         workspaceObservers.removeAll()
+        for observer in defaultCenterObservers {
+            NotificationCenter.default.removeObserver(observer)
+        }
+        defaultCenterObservers.removeAll()
         MediaKeyTap.shared.stop()
     }
 
@@ -47,11 +54,34 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             }
             workspaceObservers.append(token)
         }
+
+        let sleepToken = nc.addObserver(
+            forName: NSWorkspace.willSleepNotification,
+            object: nil,
+            queue: .main
+        ) { _ in
+            MediaKeyTap.shared.cancelActiveHold()
+        }
+        workspaceObservers.append(sleepToken)
+    }
+
+    private func setupAutomationObserver() {
+        let token = NotificationCenter.default.addObserver(
+            forName: MusicController.automationStatusChangedNotification,
+            object: nil,
+            queue: .main
+        ) { [weak self] _ in
+            Task { @MainActor in
+                self?.updateUIState()
+            }
+        }
+        defaultCenterObservers.append(token)
     }
 
     private func setupStatusItem() {
         statusItem = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
         let menu = NSMenu()
+        menu.delegate = self
 
         enabledMenuItem = NSMenuItem(
             title: L("menu.active"),
@@ -68,6 +98,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         permissionMenuItem.target = self
         menu.addItem(permissionMenuItem)
+
+        automationPermissionMenuItem = NSMenuItem(
+            title: L("menu.automation_missing"),
+            action: #selector(openAutomationSettings),
+            keyEquivalent: ""
+        )
+        automationPermissionMenuItem.target = self
+        menu.addItem(automationPermissionMenuItem)
 
         menu.addItem(.separator())
 
@@ -161,11 +199,24 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
     }
 
+    func menuWillOpen(_ menu: NSMenu) {
+        if MediaKeyTap.hasAccessibilityPermission() {
+            if Settings.shared.isEnabled && !MediaKeyTap.shared.isRunning {
+                MediaKeyTap.shared.start()
+            }
+        } else if permissionPollTimer == nil {
+            startPermissionPolling()
+        }
+        updateUIState()
+    }
+
     private func updateUIState() {
         let hasPermission = MediaKeyTap.hasAccessibilityPermission()
+        let isAutomationDenied = MusicController.shared.isAutomationDenied
         let isEnabled = Settings.shared.isEnabled
 
         permissionMenuItem.isHidden = hasPermission
+        automationPermissionMenuItem.isHidden = !isAutomationDenied
         enabledMenuItem.state = isEnabled ? .on : .off
 
         let currentSpeed = Settings.shared.seekSpeedSecondsPerSecond
@@ -178,21 +229,37 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         launchAtLoginMenuItem.state = (SMAppService.mainApp.status == .enabled) ? .on : .off
 
         if let button = statusItem.button {
-            let symbolName = hasPermission ? "music.note" : "exclamationmark.triangle"
-            let description = hasPermission ? "MusicKeyController" : L("a11y.permission_missing")
+            let hasIssue = !hasPermission || isAutomationDenied
+            let symbolName = hasIssue ? "exclamationmark.triangle" : "music.note"
+            let description: String
+            if !hasPermission {
+                description = L("a11y.permission_missing")
+            } else if isAutomationDenied {
+                description = L("tooltip.automation_missing")
+            } else {
+                description = "MusicKeyController"
+            }
+
             let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: description)
             image?.isTemplate = true
             button.image = image
-            button.appearsDisabled = hasPermission && !isEnabled
-            button.toolTip = hasPermission
-                ? (isEnabled ? L("tooltip.active") : L("tooltip.paused"))
-                : L("tooltip.permission_missing")
+            button.appearsDisabled = !hasIssue && !isEnabled
+
+            if !hasPermission {
+                button.toolTip = L("tooltip.permission_missing")
+            } else if isAutomationDenied {
+                button.toolTip = L("tooltip.automation_missing")
+            } else {
+                button.toolTip = isEnabled ? L("tooltip.active") : L("tooltip.paused")
+            }
         }
     }
 
     @objc private func toggleEnabled() {
         Settings.shared.isEnabled.toggle()
-        if Settings.shared.isEnabled && MediaKeyTap.hasAccessibilityPermission() && !MediaKeyTap.shared.isRunning {
+        if !Settings.shared.isEnabled {
+            MediaKeyTap.shared.cancelActiveHold()
+        } else if MediaKeyTap.hasAccessibilityPermission() && !MediaKeyTap.shared.isRunning {
             MediaKeyTap.shared.start()
         }
         updateUIState()
@@ -204,6 +271,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             NSWorkspace.shared.open(url)
         }
         startPermissionPolling()
+    }
+
+    @objc private func openAutomationSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation") {
+            NSWorkspace.shared.open(url)
+        }
     }
 
     @objc private func selectSeekSpeed(_ sender: NSMenuItem) {
@@ -230,12 +303,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
                 try SMAppService.mainApp.register()
             }
         } catch {
-            NSApp.activate(ignoringOtherApps: true)
-            let alert = NSAlert()
-            alert.messageText = L("alert.login_item.title")
-            alert.informativeText = L("alert.login_item.body", error.localizedDescription)
-            alert.alertStyle = .informational
-            alert.runModal()
+            AlertPanel.show(
+                title: L("alert.login_item.title"),
+                body: L("alert.login_item.body", error.localizedDescription),
+                primaryButtonTitle: L("alert.ok")
+            )
         }
         updateUIState()
     }

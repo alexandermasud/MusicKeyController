@@ -28,3 +28,5 @@
 "alert.update.error.title" = "Kunde inte söka efter uppdateringar";
 "alert.update.error.body" = "Kunde inte kontrollera uppdateringar på GitHub.\n\nDetaljer: %@";
 "alert.ok" = "OK";
+"menu.automation_missing" = "Automatisering saknas – Öppna Automatisering...";
+"tooltip.automation_missing" = "MusicKeyController: Automatiseringsbehörighet saknas";

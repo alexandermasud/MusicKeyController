@@ -17,6 +17,21 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
+      - name: Determine and validate release tag
+        id: version
+        run: |
+          PLIST_VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" Info.plist)"
+          if [[ "${{ github.ref_type }}" == "tag" ]]; then
+            TAG="${{ github.ref_name }}"
+            if [[ "$TAG" != "v${PLIST_VERSION}" ]]; then
+              echo "Error: Git tag '$TAG' does not match Info.plist version 'v${PLIST_VERSION}'." >&2
+              exit 1
+            fi
+          else
+            TAG="v${PLIST_VERSION}"
+          fi
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
       - name: Build Universal Binary release zip
         run: |
           chmod +x build.sh
@@ -26,7 +41,7 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          TAG="${GITHUB_REF_NAME}"
+          TAG="${{ steps.version.outputs.tag }}"
           ZIP_FILE="$(ls build/MusicKeyController-*-macOS-universal.zip | head -n 1)"
           if gh release view "$TAG" >/dev/null 2>&1; then
             gh release upload "$TAG" "$ZIP_FILE" --clobber

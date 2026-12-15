@@ -28,3 +28,5 @@
 "alert.update.error.title" = "Error al buscar actualizaciones";
 "alert.update.error.body" = "No se pudieron comprobar actualizaciones en GitHub.\n\nDetalles: %@";
 "alert.ok" = "Aceptar";
+"menu.automation_missing" = "Falta permiso de Automatización – Abrir...";
+"tooltip.automation_missing" = "MusicKeyController: Falta permiso de Automatización";

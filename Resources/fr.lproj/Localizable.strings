@@ -28,3 +28,5 @@
 "alert.update.error.title" = "Échec de la recherche de mise à jour";
 "alert.update.error.body" = "Impossible de vérifier les mises à jour sur GitHub.\n\nDétails : %@";
 "alert.ok" = "OK";
+"menu.automation_missing" = "Automatisation manquante – Ouvrir Automatisation...";
+"tooltip.automation_missing" = "MusicKeyController : Autorisation d’automatisation manquante";

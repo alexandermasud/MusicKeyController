@@ -21,10 +21,11 @@ final class MediaKeyTap: @unchecked Sendable {
 
     private static let holdThreshold: TimeInterval = 0.30
     private static let seekTickInterval: TimeInterval = 0.40
+    private static let maxContinuousHoldDuration: TimeInterval = 60.0
 
     private let lifecycleLock = NSLock()
     private let mediaKeyQueue = DispatchQueue(
-        label: "com.local.MusicKeyController.mediakey",
+        label: "io.github.alexandermasud.MusicKeyController.mediakey",
         qos: .userInteractive
     )
 
@@ -147,6 +148,12 @@ final class MediaKeyTap: @unchecked Sendable {
             CGEvent.tapEnable(tap: tap, enable: true)
         } else if Self.hasAccessibilityPermission() {
             start()
+        }
+    }
+
+    func cancelActiveHold() {
+        mediaKeyQueue.async { [weak self] in
+            self?.cancelHoldTimers()
         }
     }
 
@@ -299,12 +306,18 @@ final class MediaKeyTap: @unchecked Sendable {
         guard activeDirection != 0 else { return }
 
         var multiplier = 1.0
-        if Settings.shared.accelerateSeek, let start = holdStartTime {
+        if let start = holdStartTime {
             let elapsed = Date().timeIntervalSince(start)
-            if elapsed >= 4.0 {
-                multiplier = 2.5
-            } else if elapsed >= 2.0 {
-                multiplier = 1.5
+            if elapsed >= Self.maxContinuousHoldDuration {
+                cancelHoldTimers()
+                return
+            }
+            if Settings.shared.accelerateSeek {
+                if elapsed >= 4.0 {
+                    multiplier = 2.5
+                } else if elapsed >= 2.0 {
+                    multiplier = 1.5
+                }
             }
         }
 

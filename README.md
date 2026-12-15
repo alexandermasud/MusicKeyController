@@ -8,10 +8,10 @@ A lightweight macOS menu bar app that globally captures your hardware media keys
 - **Tap vs. Hold scrubbing:**
   - **F8:** Play / Pause (optionally launches Music if closed).
   - **F7 / F9 (tap):** Previous / Next track.
-  - **F7 / F9 (hold):** Fast, audible rewind / fast-forward with configurable speeds (`5`, `10`, `15`, `20`, or `30 sec/sec`) and optional acceleration on long holds.
+  - **F7 / F9 (hold):** Fast, audible rewind / fast-forward with configurable speeds (`5`, `10`, `15`, `20`, or `30 sec/sec`) and optional acceleration on long holds. *(Most responsive on local or buffered tracks; streaming tracks on slower connections may have slight seek latency.)*
 - **Dedicated background event tap:** Runs on its own background thread and timer queue so keys continue working even while menus are open, and automatically re-enables after sleep/wake.
 - **Universal Binary:** Native support for both **Apple Silicon** (`arm64`) and **Intel** (`x86_64`) Macs running macOS 14 or later.
-- **Built-in update checker:** Checks GitHub Releases once a day or on demand via **Check for Updates...** in the menu.
+- **Built-in update checker:** Checks GitHub Releases once a week or on demand via **Check for Updates...** in the menu.
 - **Localized in 16 languages:** Automatically matches your macOS language (with English fallback).
 
 ## Installation (from GitHub Releases)

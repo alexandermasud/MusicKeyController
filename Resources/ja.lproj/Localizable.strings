@@ -28,3 +28,5 @@
 "alert.update.error.title" = "アップデートの確認に失敗しました";
 "alert.update.error.body" = "GitHub でアップデートを確認できませんでした。\n\n詳細: %@";
 "alert.ok" = "OK";
+"menu.automation_missing" = "オートメーション権限がありません – 開く...";
+"tooltip.automation_missing" = "MusicKeyController: オートメーション権限がありません";

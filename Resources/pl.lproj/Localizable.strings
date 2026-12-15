@@ -28,3 +28,5 @@
 "alert.update.error.title" = "Sprawdzanie aktualizacji nie powiodło się";
 "alert.update.error.body" = "Nie udało się sprawdzić aktualizacji w serwisie GitHub.\n\nSzczegóły: %@";
 "alert.ok" = "OK";
+"menu.automation_missing" = "Brak uprawnień Automatyzacji – Otwórz...";
+"tooltip.automation_missing" = "MusicKeyController: Brak uprawnień Automatyzacji";

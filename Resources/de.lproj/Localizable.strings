@@ -28,3 +28,5 @@
 "alert.update.error.title" = "Update-Suche fehlgeschlagen";
 "alert.update.error.body" = "GitHub konnte nicht nach Updates durchsucht werden.\n\nDetails: %@";
 "alert.ok" = "OK";
+"menu.automation_missing" = "Automation fehlt – Automation öffnen...";
+"tooltip.automation_missing" = "MusicKeyController: Automations-Berechtigung fehlt";

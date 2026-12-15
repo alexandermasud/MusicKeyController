@@ -28,3 +28,5 @@
 "alert.update.error.title" = "Päivitysten tarkistus epäonnistui";
 "alert.update.error.body" = "Päivityksiä ei voitu tarkistaa GitHubista.\n\nTiedot: %@";
 "alert.ok" = "OK";
+"menu.automation_missing" = "Automaatiolupa puuttuu – Avaa Automaatio...";
+"tooltip.automation_missing" = "MusicKeyController: Automaatiolupa puuttuu";

@@ -3,12 +3,21 @@ import Foundation
 /// Controls Apple Music (`Music.app`) via AppleScript on a dedicated serial background queue.
 final class MusicController: @unchecked Sendable {
     static let shared = MusicController()
+    static let automationStatusChangedNotification = Notification.Name("MusicControllerAutomationStatusChanged")
 
-    private let queue = DispatchQueue(label: "com.local.MusicKeyController.applescript", qos: .userInteractive)
+    private let queue = DispatchQueue(label: "io.github.alexandermasud.MusicKeyController.applescript", qos: .userInteractive)
     private let seekLock = NSLock()
+    private let statusLock = NSLock()
     private var isSeekInFlight = false
+    private var _isAutomationDenied = false
 
     private init() {}
+
+    var isAutomationDenied: Bool {
+        statusLock.lock()
+        defer { statusLock.unlock() }
+        return _isAutomationDenied
+    }
 
     func playPause(launchIfClosed: Bool) {
         let source: String
@@ -96,6 +105,27 @@ final class MusicController: @unchecked Sendable {
         var errorInfo: NSDictionary?
         if let script = NSAppleScript(source: source) {
             script.executeAndReturnError(&errorInfo)
+            if let errorInfo {
+                let errorNumber = (errorInfo[NSAppleScript.errorNumber] as? NSNumber)?.intValue
+                if errorNumber == -1743 {
+                    setAutomationDenied(true)
+                }
+            } else {
+                setAutomationDenied(false)
+            }
+        }
+    }
+
+    private func setAutomationDenied(_ denied: Bool) {
+        statusLock.lock()
+        let changed = (_isAutomationDenied != denied)
+        _isAutomationDenied = denied
+        statusLock.unlock()
+
+        if changed {
+            DispatchQueue.main.async {
+                NotificationCenter.default.post(name: Self.automationStatusChangedNotification, object: nil)
+            }
         }
     }
 }

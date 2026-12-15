@@ -28,3 +28,5 @@
 "alert.update.error.title" = "Søgning efter opdateringer mislykkedes";
 "alert.update.error.body" = "Kunne ikke tjekke GitHub for opdateringer.\n\nDetaljer: %@";
 "alert.ok" = "OK";
+"menu.automation_missing" = "Automatisering mangler – Åbn Automatisering...";
+"tooltip.automation_missing" = "MusicKeyController: Automatiseringstilladelse mangler";

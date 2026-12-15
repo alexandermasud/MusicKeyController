@@ -28,3 +28,5 @@
 "alert.update.error.title" = "Falha ao buscar atualizações";
 "alert.update.error.body" = "Não foi possível verificar atualizações no GitHub.\n\nDetalhes: %@";
 "alert.ok" = "OK";
+"menu.automation_missing" = "Permissão de Automação ausente – Abrir...";
+"tooltip.automation_missing" = "MusicKeyController: Permissão de Automação ausente";

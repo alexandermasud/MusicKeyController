@@ -28,3 +28,5 @@
 "alert.update.error.title" = "檢查更新失敗";
 "alert.update.error.body" = "無法在 GitHub 上檢查更新。\n\n詳細資訊：%@";
 "alert.ok" = "好";
+"menu.automation_missing" = "缺少自動化權限 – 開啟自動化...";
+"tooltip.automation_missing" = "MusicKeyController: 缺少自動化權限";

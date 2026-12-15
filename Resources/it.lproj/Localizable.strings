@@ -28,3 +28,5 @@
 "alert.update.error.title" = "Verifica aggiornamenti non riuscita";
 "alert.update.error.body" = "Impossibile verificare la presenza di aggiornamenti su GitHub.\n\nDettagli: %@";
 "alert.ok" = "OK";
+"menu.automation_missing" = "Automazione mancante – Apri Automazione...";
+"tooltip.automation_missing" = "MusicKeyController: Autorizzazione Automazione mancante";

@@ -28,3 +28,5 @@
 "alert.update.error.title" = "업데이트 확인 실패";
 "alert.update.error.body" = "GitHub에서 업데이트를 확인할 수 없습니다.\n\n세부 정보: %@";
 "alert.ok" = "확인";
+"menu.automation_missing" = "자동화 권한 없음 – 자동화 열기...";
+"tooltip.automation_missing" = "MusicKeyController: 자동화 권한이 없음";
