@@ -8,9 +8,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var workspaceObservers: [NSObjectProtocol] = []
     private var defaultCenterObservers: [NSObjectProtocol] = []
 
-    private var enabledMenuItem: NSMenuItem!
     private var permissionMenuItem: NSMenuItem!
     private var automationPermissionMenuItem: NSMenuItem!
+    private var playerMenuItems: [TargetPlayer: NSMenuItem] = [:]
     private var speedMenuItems: [Double: NSMenuItem] = [:]
     private var accelerateMenuItem: NSMenuItem!
     private var launchMusicMenuItem: NSMenuItem!
@@ -83,13 +83,17 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         let menu = NSMenu()
         menu.delegate = self
 
-        enabledMenuItem = NSMenuItem(
-            title: L("menu.active"),
-            action: #selector(toggleEnabled),
-            keyEquivalent: ""
-        )
-        enabledMenuItem.target = self
-        menu.addItem(enabledMenuItem)
+        for player in TargetPlayer.allCases {
+            let item = NSMenuItem(
+                title: player.displayName,
+                action: #selector(selectPlayer(_:)),
+                keyEquivalent: ""
+            )
+            item.target = self
+            item.representedObject = player.rawValue
+            playerMenuItems[player] = item
+            menu.addItem(item)
+        }
 
         permissionMenuItem = NSMenuItem(
             title: L("menu.permission_missing"),
@@ -134,7 +138,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         menu.addItem(accelerateMenuItem)
 
         launchMusicMenuItem = NSMenuItem(
-            title: L("menu.launch_music"),
+            title: L("menu.launch_player"),
             action: #selector(toggleLaunchMusic),
             keyEquivalent: ""
         )
@@ -201,7 +205,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     func menuWillOpen(_ menu: NSMenu) {
         if MediaKeyTap.hasAccessibilityPermission() {
-            if Settings.shared.isEnabled && !MediaKeyTap.shared.isRunning {
+            if !MediaKeyTap.shared.isRunning {
                 MediaKeyTap.shared.start()
             }
         } else if permissionPollTimer == nil {
@@ -213,11 +217,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private func updateUIState() {
         let hasPermission = MediaKeyTap.hasAccessibilityPermission()
         let isAutomationDenied = MusicController.shared.isAutomationDenied
-        let isEnabled = Settings.shared.isEnabled
+        let player = Settings.shared.targetPlayer
 
         permissionMenuItem.isHidden = hasPermission
         automationPermissionMenuItem.isHidden = !isAutomationDenied
-        enabledMenuItem.state = isEnabled ? .on : .off
+
+        for (p, item) in playerMenuItems {
+            item.state = (p == player) ? .on : .off
+        }
 
         let currentSpeed = Settings.shared.seekSpeedSecondsPerSecond
         for (speed, item) in speedMenuItems {
@@ -243,26 +250,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
             let image = NSImage(systemSymbolName: symbolName, accessibilityDescription: description)
             image?.isTemplate = true
             button.image = image
-            button.appearsDisabled = !hasIssue && !isEnabled
+            button.appearsDisabled = false
 
             if !hasPermission {
                 button.toolTip = L("tooltip.permission_missing")
             } else if isAutomationDenied {
                 button.toolTip = L("tooltip.automation_missing")
             } else {
-                button.toolTip = isEnabled ? L("tooltip.active") : L("tooltip.paused")
+                button.toolTip = "MusicKeyController: \(player.displayName)"
             }
         }
-    }
-
-    @objc private func toggleEnabled() {
-        Settings.shared.isEnabled.toggle()
-        if !Settings.shared.isEnabled {
-            MediaKeyTap.shared.cancelActiveHold()
-        } else if MediaKeyTap.hasAccessibilityPermission() && !MediaKeyTap.shared.isRunning {
-            MediaKeyTap.shared.start()
-        }
-        updateUIState()
     }
 
     @objc private func openAccessibilitySettings() {
@@ -277,6 +274,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Automation") {
             NSWorkspace.shared.open(url)
         }
+    }
+
+    @objc private func selectPlayer(_ sender: NSMenuItem) {
+        guard let raw = sender.representedObject as? String,
+              let player = TargetPlayer(rawValue: raw) else { return }
+        MediaKeyTap.shared.cancelActiveHold()
+        Settings.shared.targetPlayer = player
+        updateUIState()
     }
 
     @objc private func selectSeekSpeed(_ sender: NSMenuItem) {

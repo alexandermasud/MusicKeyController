@@ -5,7 +5,7 @@
 <h1 align="center">MusicKeyController</h1>
 
 <p align="center">
-  A lightweight macOS menu bar app that routes your media keys (<code>F7</code>, <code>F8</code>, <code>F9</code>) exclusively to <strong>Apple Music</strong> — with fast, audible rewind and fast-forward scrubbing.
+  A lightweight macOS menu bar app that routes your media keys (<code>F7</code>, <code>F8</code>, <code>F9</code>) exclusively to <strong>Apple Music</strong> (default) or <strong>Spotify</strong> — with fast, audible rewind and fast-forward scrubbing.
 </p>
 
 <p align="center">
@@ -14,11 +14,11 @@
 
 ## Features
 
-- **Exclusive Apple Music control:** Intercepts `F7`, `F8`, and `F9` at the system level so browsers never steal your media keys.
+- **Apple Music & Spotify support:** Intercepts `F7`, `F8`, and `F9` at the system level so browsers never steal your media keys. Switch between **Apple Music** (default) and **Spotify** right from the menu bar.
 - **Tap vs. Hold scrubbing:**
-  - **F8:** Play / Pause (optionally launches Music if closed).
+  - **F8:** Play / Pause (optionally launches the selected player if closed).
   - **F7 / F9 (tap):** Previous / Next track.
-  - **F7 / F9 (hold):** Fast, audible rewind / fast-forward with configurable speeds (`5`, `10`, `15`, `20`, or `30 sec/sec`) and optional acceleration on long holds. *(Most responsive on local or buffered tracks; streaming tracks on slower connections may have slight seek latency.)*
+  - **F7 / F9 (hold):** Fast, audible rewind / fast-forward with configurable speeds (`5×`, `10×`, `15×`, or `25×`) and optional acceleration on long holds. *(Most responsive on local or buffered tracks; streaming tracks on slower connections may have slight seek latency.)*
 - **Dedicated background event tap:** Runs on its own background thread and timer queue so keys continue working even while menus are open, and automatically re-enables after sleep/wake.
 - **Universal Binary:** Native support for both **Apple Silicon** (`arm64`) and **Intel** (`x86_64`) Macs running macOS 14 or later.
 - **Built-in update checker:** Checks GitHub Releases once a week or on demand via **Check for Updates...** in the menu.
@@ -32,7 +32,7 @@
    - Try opening `MusicKeyController.app`, then go to **System Settings → Privacy & Security** and click **Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/MusicKeyController.app` in Terminal).
 4. **Grant permissions (one-time):**
    - **Accessibility:** Enable `MusicKeyController` under **System Settings → Privacy & Security → Accessibility** so it can intercept media keys before other apps.
-   - **Automation:** Allow `MusicKeyController` to control **Music** when prompted on your first key press.
+   - **Automation:** Allow `MusicKeyController` to control **Music** (or **Spotify**, whichever you select) when prompted on your first key press.
 
 ## Building from Source
 

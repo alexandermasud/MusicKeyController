@@ -1,1 +1,1 @@
-"NSAppleEventsUsageDescription" = "MusicKeyController가 미디어 키(F7, F8, F9)로 음악 앱을 제어하려면 권한이 필요합니다.";
+"NSAppleEventsUsageDescription" = "MusicKeyController가 미디어 키(F7, F8, F9)로 Apple Music 또는 Spotify를 제어하려면 권한이 필요합니다.";

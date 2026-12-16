@@ -78,16 +78,16 @@ func renderIcon(px: Int) -> Data? {
     cg.setShouldAntialias(true)
     cg.interpolationQuality = .high
 
-    // ~10% outer padding to match macOS native icon proportions
+    // ~9.8% outer padding to match macOS native icon proportions
     let pad = s * 0.098
     let iconRect = NSRect(x: pad, y: pad, width: s - pad * 2.0, height: s - pad * 2.0)
     let cornerRadius = iconRect.width * 0.2237
     let squircle = NSBezierPath(roundedRect: iconRect, xRadius: cornerRadius, yRadius: cornerRadius)
 
-    // Subtle drop shadow
+    // Subtle native macOS drop shadow
     cg.saveGState()
     let shadow = NSShadow()
-    shadow.shadowColor = NSColor.black.withAlphaComponent(0.28)
+    shadow.shadowColor = NSColor.black.withAlphaComponent(0.18)
     shadow.shadowOffset = NSSize(width: 0, height: -s * 0.015)
     shadow.shadowBlurRadius = s * 0.03
     shadow.set()
@@ -95,72 +95,59 @@ func renderIcon(px: Int) -> Data? {
     squircle.fill()
     cg.restoreGState()
 
-    // Clip to squircle and draw Apple Music-inspired gradient (#FB5C74 -> #FA233B)
+    // Clean unified Apple Golden Gate light surface (#F4F5F7 -> #FFFFFF)
     cg.saveGState()
     squircle.addClip()
 
-    let topColor = NSColor(srgbRed: 251.0 / 255.0, green: 92.0 / 255.0, blue: 116.0 / 255.0, alpha: 1.0)
-    let bottomColor = NSColor(srgbRed: 250.0 / 255.0, green: 35.0 / 255.0, blue: 59.0 / 255.0, alpha: 1.0)
+    let bottomColor = NSColor(srgbRed: 244.0 / 255.0, green: 245.0 / 255.0, blue: 247.0 / 255.0, alpha: 1.0)
+    let topColor = NSColor(srgbRed: 1.0, green: 1.0, blue: 1.0, alpha: 1.0)
     if let gradient = NSGradient(starting: bottomColor, ending: topColor) {
         gradient.draw(in: iconRect, angle: 90.0)
     }
 
-    // Subtle top sheen
-    let sheenRect = NSRect(
-        x: iconRect.minX,
-        y: iconRect.minY + iconRect.height * 0.45,
-        width: iconRect.width,
-        height: iconRect.height * 0.55
-    )
-    if let sheen = NSGradient(
-        starting: NSColor.white.withAlphaComponent(0.0),
-        ending: NSColor.white.withAlphaComponent(0.16)
-    ) {
-        sheen.draw(in: sheenRect, angle: 90.0)
-    }
+    let ink = NSColor(srgbRed: 0.08, green: 0.08, blue: 0.09, alpha: 1.0)
 
-    // Main music note
+    // Exact menu bar SF Symbol music.note, optically centered vertically above play.fill
     drawSymbol(
         named: "music.note",
-        pointSize: s * 0.38,
-        weight: .bold,
-        color: .white,
-        centeredAt: NSPoint(x: s * 0.50, y: s * 0.57)
+        pointSize: iconRect.width * 0.41,
+        weight: .semibold,
+        color: ink,
+        centeredAt: NSPoint(x: s * 0.506, y: iconRect.minY + iconRect.height * 0.605)
     )
 
-    // Subtle media transport row underneath (only clear at >= 32px)
+    // Clean horizontal transport controls underneath (readable at >= 32px)
     if px >= 32 {
-        let transportColor = NSColor.white.withAlphaComponent(0.86)
-        let transportY = s * 0.255
-        let transportSize = s * 0.11
+        let transportY = iconRect.minY + iconRect.height * 0.225
+        let transportSize = iconRect.width * 0.125
         drawSymbol(
             named: "backward.fill",
             pointSize: transportSize,
             weight: .semibold,
-            color: transportColor,
-            centeredAt: NSPoint(x: s * 0.31, y: transportY)
+            color: ink,
+            centeredAt: NSPoint(x: iconRect.minX + iconRect.width * 0.265, y: transportY)
         )
         drawSymbol(
             named: "play.fill",
-            pointSize: transportSize * 1.08,
+            pointSize: transportSize * 1.12,
             weight: .semibold,
-            color: .white,
+            color: ink,
             centeredAt: NSPoint(x: s * 0.50, y: transportY)
         )
         drawSymbol(
             named: "forward.fill",
             pointSize: transportSize,
             weight: .semibold,
-            color: transportColor,
-            centeredAt: NSPoint(x: s * 0.69, y: transportY)
+            color: ink,
+            centeredAt: NSPoint(x: iconRect.maxX - iconRect.width * 0.265, y: transportY)
         )
     }
 
     cg.restoreGState()
 
-    // Crisp subtle inner border
-    NSColor.white.withAlphaComponent(0.18).setStroke()
-    squircle.lineWidth = max(1.0, s * 0.008)
+    // Subtle 1px hairline border (native macOS light-icon finish)
+    NSColor.black.withAlphaComponent(0.08).setStroke()
+    squircle.lineWidth = max(1.0, s * 0.003)
     squircle.stroke()
 
     NSGraphicsContext.restoreGraphicsState()

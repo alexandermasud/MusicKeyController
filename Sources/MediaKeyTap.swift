@@ -195,10 +195,6 @@ final class MediaKeyTap: @unchecked Sendable {
             return Unmanaged.passUnretained(event)
         }
 
-        guard Settings.shared.isEnabled else {
-            return Unmanaged.passUnretained(event)
-        }
-
         guard let nsEvent = NSEvent(cgEvent: event),
               nsEvent.type == .systemDefined,
               nsEvent.subtype.rawValue == Self.auxControlButtonSubtype else {

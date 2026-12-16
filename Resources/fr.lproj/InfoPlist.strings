@@ -1,1 +1,1 @@
-"NSAppleEventsUsageDescription" = "MusicKeyController nécessite l’autorisation de contrôler l’app Musique avec les touches multimédias (F7, F8, F9).";
+"NSAppleEventsUsageDescription" = "MusicKeyController nécessite l’autorisation de contrôler Apple Music ou Spotify avec les touches multimédias (F7, F8, F9).";
