@@ -26,3 +26,7 @@
 "alert.ok" = "OK";
 "menu.automation_missing" = "Automaatiolupa puuttuu – Avaa Automaatio...";
 "tooltip.automation_missing" = "MusicKeyController: Automaatiolupa puuttuu";
+"alert.accessibility.title" = "Käyttöapu-lupa vaaditaan";
+"alert.accessibility.body" = "Ota MusicKeyController käyttöön kohdassa Järjestelmäasetukset → Tietosuoja ja suojaus → Käyttöapu.\n\nJos MusicKeyController on jo luettelossa (esimerkiksi päivityksen jälkeen), valitse se, poista se painikkeella − ja lisää se uudelleen painikkeella +.";
+"alert.accessibility.open" = "Avaa Käyttöapu";
+"alert.cancel" = "Kumoa";

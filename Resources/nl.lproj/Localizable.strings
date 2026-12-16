@@ -26,3 +26,7 @@
 "alert.ok" = "OK";
 "menu.automation_missing" = "Automatisering ontbreekt – Open Automatisering...";
 "tooltip.automation_missing" = "MusicKeyController: Automatiseringsmachtiging ontbreekt";
+"alert.accessibility.title" = "Toegankelijkheidsmachtiging vereist";
+"alert.accessibility.body" = "Schakel MusicKeyController in onder Systeeminstellingen → Privacy en beveiliging → Toegankelijkheid.\n\nAls MusicKeyController al in de lijst staat (bijvoorbeeld na een update), selecteer deze dan, verwijder hem met − en voeg hem opnieuw toe met +.";
+"alert.accessibility.open" = "Open Toegankelijkheid";
+"alert.cancel" = "Annuleer";

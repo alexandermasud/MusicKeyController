@@ -26,3 +26,7 @@
 "alert.ok" = "OK";
 "menu.automation_missing" = "Automation fehlt – Automation öffnen...";
 "tooltip.automation_missing" = "MusicKeyController: Automations-Berechtigung fehlt";
+"alert.accessibility.title" = "Bedienungshilfen-Berechtigung erforderlich";
+"alert.accessibility.body" = "Aktivieren Sie MusicKeyController unter Systemeinstellungen → Datenschutz & Sicherheit → Bedienungshilfen.\n\nFalls MusicKeyController bereits in der Liste steht (z. B. nach einem Update), wählen Sie ihn aus, entfernen Sie ihn mit − und fügen Sie ihn mit + wieder hinzu.";
+"alert.accessibility.open" = "Bedienungshilfen öffnen";
+"alert.cancel" = "Abbrechen";

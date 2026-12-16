@@ -26,3 +26,7 @@
 "alert.ok" = "OK";
 "menu.automation_missing" = "Automation Permission Missing – Open Automation...";
 "tooltip.automation_missing" = "MusicKeyController: Automation permission missing";
+"alert.accessibility.title" = "Accessibility Permission Required";
+"alert.accessibility.body" = "Enable MusicKeyController under System Settings → Privacy & Security → Accessibility.\n\nIf MusicKeyController already appears in the list (for example after an update), select it, remove it with −, and add it again with +.";
+"alert.accessibility.open" = "Open Accessibility";
+"alert.cancel" = "Cancel";

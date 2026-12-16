@@ -26,3 +26,7 @@
 "alert.ok" = "OK";
 "menu.automation_missing" = "Automatisation manquante – Ouvrir Automatisation...";
 "tooltip.automation_missing" = "MusicKeyController : Autorisation d’automatisation manquante";
+"alert.accessibility.title" = "Autorisation d’accessibilité requise";
+"alert.accessibility.body" = "Activez MusicKeyController dans Réglages Système → Confidentialité et sécurité → Accessibilité.\n\nSi MusicKeyController apparaît déjà dans la liste (par exemple après une mise à jour), sélectionnez-le, supprimez-le avec − puis ajoutez-le à nouveau avec +.";
+"alert.accessibility.open" = "Ouvrir Accessibilité";
+"alert.cancel" = "Annuler";

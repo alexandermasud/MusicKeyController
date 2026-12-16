@@ -263,6 +263,14 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     }
 
     @objc private func openAccessibilitySettings() {
+        let response = AlertPanel.show(
+            title: L("alert.accessibility.title"),
+            body: L("alert.accessibility.body"),
+            primaryButtonTitle: L("alert.accessibility.open"),
+            secondaryButtonTitle: L("alert.cancel")
+        )
+        guard response == .alertFirstButtonReturn else { return }
+
         MediaKeyTap.requestAccessibilityPermission()
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_Accessibility") {
             NSWorkspace.shared.open(url)

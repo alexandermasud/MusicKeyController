@@ -26,3 +26,7 @@
 "alert.ok" = "OK";
 "menu.automation_missing" = "Automatisering saknas – Öppna Automatisering...";
 "tooltip.automation_missing" = "MusicKeyController: Automatiseringsbehörighet saknas";
+"alert.accessibility.title" = "Hjälpmedelsbehörighet krävs";
+"alert.accessibility.body" = "Aktivera MusicKeyController under Systeminställningar → Integritet och säkerhet → Hjälpmedel.\n\nOm MusicKeyController redan finns i listan (t.ex. efter en uppdatering), markera den, ta bort den med − och lägg till den igen med +.";
+"alert.accessibility.open" = "Öppna Hjälpmedel";
+"alert.cancel" = "Avbryt";

@@ -26,3 +26,7 @@
 "alert.ok" = "확인";
 "menu.automation_missing" = "자동화 권한 없음 – 자동화 열기...";
 "tooltip.automation_missing" = "MusicKeyController: 자동화 권한이 없음";
+"alert.accessibility.title" = "손쉬운 사용 권한 필요";
+"alert.accessibility.body" = "시스템 설정 → 개인정보 보호 및 보안 → 손쉬운 사용에서 MusicKeyController를 활성화하세요.\n\n업데이트 후 등으로 목록에 이미 있는 경우, 항목을 선택해 − 버튼으로 제거한 뒤 + 버튼으로 다시 추가하세요.";
+"alert.accessibility.open" = "손쉬운 사용 열기";
+"alert.cancel" = "취소";

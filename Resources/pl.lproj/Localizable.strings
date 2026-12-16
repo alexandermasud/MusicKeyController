@@ -26,3 +26,7 @@
 "alert.ok" = "OK";
 "menu.automation_missing" = "Brak uprawnień Automatyzacji – Otwórz...";
 "tooltip.automation_missing" = "MusicKeyController: Brak uprawnień Automatyzacji";
+"alert.accessibility.title" = "Wymagane uprawnienia Dostępności";
+"alert.accessibility.body" = "Włącz MusicKeyController w menu Ustawienia systemowe → Prywatność i ochrona → Dostępność.\n\nJeśli aplikacja MusicKeyController znajduje się już na liście (np. po aktualizacji), zaznacz ją, usuń przyciskiem − i dodaj ponownie przyciskiem +.";
+"alert.accessibility.open" = "Otwórz Dostępność";
+"alert.cancel" = "Anuluj";

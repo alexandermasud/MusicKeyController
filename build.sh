@@ -62,7 +62,10 @@ echo "Built: $APP_BUNDLE"
 if [[ "$RELEASE_MODE" == "true" ]]; then
     VERSION="$(/usr/libexec/PlistBuddy -c "Print :CFBundleShortVersionString" "$SCRIPT_DIR/Info.plist")"
     ZIP_PATH="$SCRIPT_DIR/build/${APP_NAME}-v${VERSION}-macOS-universal.zip"
-    rm -f "$ZIP_PATH"
+    DMG_PATH="$SCRIPT_DIR/build/${APP_NAME}-v${VERSION}-macOS-universal.dmg"
+    rm -f "$ZIP_PATH" "$DMG_PATH"
     ditto -c -k --sequesterRsrc --keepParent "$APP_BUNDLE" "$ZIP_PATH"
     echo "Packaged: $ZIP_PATH"
+    chmod +x "$SCRIPT_DIR/scripts/create_dmg.sh"
+    "$SCRIPT_DIR/scripts/create_dmg.sh" "$APP_BUNDLE" "$DMG_PATH"
 fi

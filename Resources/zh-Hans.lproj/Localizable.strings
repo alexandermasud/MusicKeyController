@@ -26,3 +26,7 @@
 "alert.ok" = "好";
 "menu.automation_missing" = "缺少自动化权限 – 打开自动化...";
 "tooltip.automation_missing" = "MusicKeyController: 缺少自动化权限";
+"alert.accessibility.title" = "需要辅助功能权限";
+"alert.accessibility.body" = "请在“系统设置”→“隐私与安全性”→“辅助功能”中启用 MusicKeyController。\n\n如果列表中已有 MusicKeyController（例如更新之后），请选中它，点击 − 删除后，再点击 + 重新添加。";
+"alert.accessibility.open" = "打开辅助功能";
+"alert.cancel" = "取消";

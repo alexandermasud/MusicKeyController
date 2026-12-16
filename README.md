@@ -26,12 +26,12 @@
 
 ## Installation (from GitHub Releases)
 
-1. Download the latest `MusicKeyController-v*-macOS-universal.zip` from the [Releases](https://github.com/alexandermasud/MusicKeyController/releases) page and unzip it.
-2. Move `MusicKeyController.app` into your `/Applications` folder.
+1. Download the latest `MusicKeyController-v*-macOS-universal.dmg` (or `.zip`) from the [Releases](https://github.com/alexandermasud/MusicKeyController/releases) page.
+2. Open the `.dmg` and drag `MusicKeyController.app` into the **Applications** folder.
 3. **First launch (Gatekeeper notice):** Because this open-source build is not notarized with a paid Apple Developer account, macOS may show a warning the first time you open it:
    - Try opening `MusicKeyController.app`, then go to **System Settings → Privacy & Security** and click **Open Anyway** (or run `xattr -dr com.apple.quarantine /Applications/MusicKeyController.app` in Terminal).
 4. **Grant permissions (one-time):**
-   - **Accessibility:** Enable `MusicKeyController` under **System Settings → Privacy & Security → Accessibility** so it can intercept media keys before other apps.
+   - **Accessibility:** Enable `MusicKeyController` under **System Settings → Privacy & Security → Accessibility** so it can intercept media keys before other apps. *(Note: When updating an unsigned release, macOS may still show the previous entry checked — if media keys don’t respond after an update, select `MusicKeyController`, remove it with **−**, and add it again with **+**.)*
    - **Automation:** Allow `MusicKeyController` to control **Music** (or **Spotify**, whichever you select) when prompted on your first key press.
 
 ## Building from Source

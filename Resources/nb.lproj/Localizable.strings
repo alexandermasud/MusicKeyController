@@ -26,3 +26,7 @@
 "alert.ok" = "OK";
 "menu.automation_missing" = "Automatisering mangler – Åpne Automatisering...";
 "tooltip.automation_missing" = "MusicKeyController: Automatiseringstillatelse mangler";
+"alert.accessibility.title" = "Tilgjengelighetstillatelse kreves";
+"alert.accessibility.body" = "Aktiver MusicKeyController under Systeminnstillinger → Personvern og sikkerhet → Tilgjengelighet.\n\nHvis MusicKeyController allerede står i listen (f.eks. etter en oppdatering), markerer du den, fjerner den med − og legger den til igjen med +.";
+"alert.accessibility.open" = "Åpne Tilgjengelighet";
+"alert.cancel" = "Avbryt";
